@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Countdown ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        background: black;
+        color: white;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    .message {
+        position: absolute;
+        left: 40px;
+        top: 30%;
+        line-height: 1.8;
+        font-size: 18px;
+    }
+
+    .countdown {
+        margin-top: 15px;
+        font-size: 20px;
+        color: #ff9ecb;
+    }
+
+    canvas {
+        display: block;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="message">
+    Hey GOLI 💖<br>
+    Happy Birthday 🎂<br>
+    May God bless you ✨<br>
+    And give you endless happiness I LOVE YOU 💕<br>
+    Just saying… you’re really special 💗
+    <div class="countdown" id="countdown"></div>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+/* ===== COUNTDOWN ===== */
+function getNextJan10() {
+    const now = new Date();
+    let year = now.getFullYear();
+    let birthday = new Date(year, 0, 10); // Jan = 0
+
+    if (now > birthday) {
+        birthday = new Date(year + 1, 0, 10);
+    }
+    return birthday;
+}
+
+const birthday = getNextJan10();
+const countdownEl = document.getElementById("countdown");
+
+function updateCountdown() {
+    const now = new Date();
+    const diff = birthday - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    countdownEl.innerHTML =
+        `⏳ ${days} days ${hours} hours ${minutes} minutes ${seconds} seconds left`;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+/* ===== HEART ANIMATION ===== */
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let hearts = [];
+
+function Heart() {
+    this.x = canvas.width / 2 + (Math.random() * 250 - 125);
+    this.y = canvas.height;
+    this.size = Math.random() * 8 + 4;
+    this.speed = Math.random() * 2 + 1;
+    this.color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+}
+
+function drawHeart(x, y, size, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.bezierCurveTo(x - size, y - size, x - size * 2, y + size, x, y + size * 2);
+    ctx.bezierCurveTo(x + size * 2, y + size, x + size, y - size, x, y);
+    ctx.fill();
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (hearts.length < 180) {
+        hearts.push(new Heart());
+    }
+
+    hearts.forEach((h, i) => {
+        h.y -= h.speed;
+        drawHeart(h.x, h.y, h.size, h.color);
+        if (h.y < 0) hearts.splice(i, 1);
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
